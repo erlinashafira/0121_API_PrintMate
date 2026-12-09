@@ -3,6 +3,8 @@ const cors = require('cors');
 require('dotenv').config();
 const { sequelize } = require('./models');
 const authRoutes = require('./routes/authRoutes');
+const kategoriRoutes = require('./routes/kategoriRoutes');
+app.use('/api/kategori', kategoriRoutes);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
