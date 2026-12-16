@@ -6,8 +6,8 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 ## Status Fitur API
 - Autentikasi (JWT & Refresh Token): Selesai
 - Kategori: Selesai
-- Bahan Baku: Belum
-- Produk: Belum
+- Bahan Baku: Selesai
+- Produk: Selesai
 - Pelanggan: Belum
 - Pesanan: Belum
 
@@ -26,3 +26,9 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 **Minggu 4**
 - Mengimplementasikan controller dan endpoint CRUDS modul Kategori
 - Menambahkan validasi hapus kategori yang masih terhubung dengan produk
+
+**Minggu 5**
+- Menyempurnakan validasi input pada modul Autentikasi dan Kategori serta relasi model
+- Mengimplementasikan controller dan endpoint CRUD modul Bahan Baku 
+- Mengimplementasikan controller dan endpoint CRUD modul Produk
+- Mendaftarkan rute API Bahan Baku dan Produk pada index.js
