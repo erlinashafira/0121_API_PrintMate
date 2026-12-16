@@ -31,7 +31,7 @@ const DetailPesanan = sequelize.define(
     },
     path_gambar_desain: {
       type: DataTypes.STRING(255),
-      allowNull: false,
+      allowNull: true,
     },
   },
   {
