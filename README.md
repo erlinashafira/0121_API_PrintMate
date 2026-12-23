@@ -8,8 +8,8 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 - Kategori: Selesai
 - Bahan Baku: Selesai
 - Produk: Selesai
-- Pelanggan: Belum
-- Pesanan: Belum
+- Pelanggan: dalam proses penyesuaian dengan SRS
+- Pesanan: dalam proses penyesuaian dengan SRS
 
 ## Progress Mingguan
 
@@ -32,3 +32,8 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 - Mengimplementasikan controller dan endpoint CRUD modul Bahan Baku 
 - Mengimplementasikan controller dan endpoint CRUD modul Produk
 - Mendaftarkan rute API Bahan Baku dan Produk pada index.js
+
+**Minggu 6**
+- Mengimplementasikan controller dan routes API modul Pelanggan
+- Mengimplementasikan controller dan routes API modul Pesanan
+- Mendaftarkan rute API modul Pelanggan dan Pesanan pada
