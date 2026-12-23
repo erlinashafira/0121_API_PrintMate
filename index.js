@@ -6,12 +6,16 @@ const authRoutes = require('./routes/authRoutes');
 const kategoriRoutes = require('./routes/kategoriRoutes');
 const bahanBakuRoutes = require('./routes/bahanBakuRoutes');
 const produkRoutes = require('./routes/produkRoutes');
+const pesananRoutes = require('./routes/pesananRoutes');
+const pelangganRoutes = require('./routes/pelangganRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use('/api/bahan-baku', bahanBakuRoutes);
 app.use('/api/produk', produkRoutes);
+app.use('/api/pesanan', pesananRoutes);
+app.use('/api/pelanggan', pelangganRoutes);
 app.use(cors());
 app.use(express.json());
 
