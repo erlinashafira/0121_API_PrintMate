@@ -113,12 +113,13 @@ exports.createProduk = async (req, res) => {
         message: 'Nama produk minimal 2 huruf, maksimal 150 karakter, dan tidak boleh memakai simbol khusus',
       });
     }
-    if (!Number.isFinite(harga) || harga < 500 || harga > 100000000) {
+   if (!Number.isFinite(harga) || harga <= 0 || harga > 100000000) {
       return res.status(400).json({
         success: false,
-        message: 'Harga produk wajib diisi antara Rp 500 hingga Rp 100.000.000',
+        message: 'Harga harus lebih dari 0 dan maksimal Rp 100.000.000',
       });
     }
+
     if (!Number.isInteger(minimal_order) || minimal_order < 1 || minimal_order > 999999) {
       return res.status(400).json({
         success: false,
@@ -199,10 +200,10 @@ exports.updateProduk = async (req, res) => {
         message: 'Nama produk minimal 2 huruf, maksimal 150 karakter, dan tidak boleh memakai simbol khusus',
       });
     }
-    if (!Number.isFinite(harga) || harga < 500 || harga > 100000000) {
+    if (!Number.isFinite(harga) || harga <= 0 || harga > 100000000) {
       return res.status(400).json({
         success: false,
-        message: 'Harga produk wajib diisi antara Rp 500 hingga Rp 100.000.000',
+        message: 'Harga harus lebih dari 0 dan maksimal Rp 100.000.000',
       });
     }
     if (!Number.isInteger(minimal_order) || minimal_order < 1 || minimal_order > 999999) {
