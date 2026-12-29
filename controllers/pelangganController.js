@@ -3,18 +3,14 @@ const { Pelanggan, Pesanan } = require('../models');
 
 const NAMA_PELANGGAN_REGEX = /^[a-zA-Z0-9\s.'\-,()&]+$/;
 const HAS_LETTER_REGEX = /[a-zA-Z]/;
-const NO_HP_REGEX = /^(?:\+62|62|0)8[1-9][0-9]{7,11}$/;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NO_HP_REGEX = /^[0-9]{8,15}$/;
 
 const cleanSpaces = (str) => (typeof str === 'string' ? str.trim().replace(/\s+/g, ' ') : '');
-const cleanPhone = (str) => (typeof str === 'string' ? str.trim().replace(/[\s\-()]/g, '') : '');
-const normalizePhone = (hp) => hp.replace(/^\+?62/, '0');
 
 const validatePelangganPayload = (body) => {
-  const nama = cleanSpaces(body.nama);
-  const rawNoHp = cleanPhone(body.no_hp);
-  const email = body.email ? cleanSpaces(body.email).toLowerCase() : '';
-  const alamat = body.alamat ? cleanSpaces(body.alamat) : '';
+  const nama = cleanSpaces(body?.nama);
+  const noHp = typeof body?.no_hp === 'string' ? body.no_hp.trim() : '';
+  const alamat = body?.alamat ? cleanSpaces(body.alamat) : '';
 
   if (!nama) {
     return { error: 'Nama pelanggan wajib diisi' };
@@ -25,29 +21,30 @@ const validatePelangganPayload = (body) => {
     };
   }
 
-  if (!rawNoHp) {
+  if (!noHp) {
     return { error: 'Nomor HP wajib diisi' };
   }
-  if (!NO_HP_REGEX.test(rawNoHp)) {
+  if (!NO_HP_REGEX.test(noHp)) {
     return {
-      error: 'Nomor HP tidak valid (gunakan format Indonesia seperti 081234567890 atau +6281234567890)',
+      error: 'Nomor HP hanya boleh berisi angka (8–15 digit, contoh: 081234567890)',
     };
   }
 
-  if (email && (email.length > 100 || !EMAIL_REGEX.test(email))) {
-    return { error: 'Format email tidak valid' };
+  if (alamat && alamat.length < 5) {
+  return { error: 'Alamat terlalu pendek, minimal 5 karakter' };
   }
-
-  if (alamat && (alamat.length < 5 || alamat.length > 255 || !HAS_LETTER_REGEX.test(alamat))) {
-    return { error: 'Alamat minimal 5 karakter, maksimal 255 karakter, dan wajib mengandung huruf' };
+  if (alamat && alamat.length > 255) {
+    return { error: 'Alamat maksimal 255 karakter' };
+  }
+  if (alamat && !HAS_LETTER_REGEX.test(alamat)) {
+    return { error: 'Alamat harus mengandung huruf, tidak boleh angka atau simbol saja' };
   }
 
   return {
     error: null,
     data: {
       nama,
-      no_hp: normalizePhone(rawNoHp),
-      email: email || null,
+      no_hp: noHp,
       alamat: alamat || null,
     },
   };
@@ -102,13 +99,6 @@ exports.createPelanggan = async (req, res) => {
       return res.status(409).json({ success: false, message: 'Nomor HP sudah terdaftar pada pelanggan lain' });
     }
 
-    if (payload.email) {
-      const duplicateEmail = await Pelanggan.findOne({ where: { email: payload.email } });
-      if (duplicateEmail) {
-        return res.status(409).json({ success: false, message: 'Email sudah terdaftar pada pelanggan lain' });
-      }
-    }
-
     const data = await Pelanggan.create(payload);
     return res.status(201).json({ success: true, message: 'Pelanggan berhasil ditambahkan', data });
   } catch (error) {
@@ -137,15 +127,6 @@ exports.updatePelanggan = async (req, res) => {
       return res.status(409).json({ success: false, message: 'Nomor HP sudah terdaftar pada pelanggan lain' });
     }
 
-    if (payload.email) {
-      const duplicateEmail = await Pelanggan.findOne({
-        where: { email: payload.email, id_pelanggan: { [Op.ne]: id } },
-      });
-      if (duplicateEmail) {
-        return res.status(409).json({ success: false, message: 'Email sudah terdaftar pada pelanggan lain' });
-      }
-    }
-
     await pelanggan.update(payload);
     return res.status(200).json({ success: true, message: 'Pelanggan berhasil diperbarui', data: pelanggan });
   } catch (error) {
@@ -160,14 +141,12 @@ exports.deletePelanggan = async (req, res) => {
       return res.status(400).json({ success: false, message: 'ID pelanggan tidak valid' });
     }
 
-    if (Pesanan) {
-      const totalPesanan = await Pesanan.count({ where: { id_pelanggan: id } });
-      if (totalPesanan > 0) {
-        return res.status(409).json({
-          success: false,
-          message: 'Pelanggan tidak dapat dihapus karena sudah memiliki riwayat pesanan',
-        });
-      }
+    const totalPesanan = await Pesanan.count({ where: { id_pelanggan: id } });
+    if (totalPesanan > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'Pelanggan tidak dapat dihapus karena sudah memiliki riwayat pesanan',
+      });
     }
 
     const deleted = await Pelanggan.destroy({ where: { id_pelanggan: id } });
