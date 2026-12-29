@@ -12,10 +12,6 @@ const pelangganRoutes = require('./routes/pelangganRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use('/api/bahan-baku', bahanBakuRoutes);
-app.use('/api/produk', produkRoutes);
-app.use('/api/pesanan', pesananRoutes);
-app.use('/api/pelanggan', pelangganRoutes);
 app.use(cors());
 app.use(express.json());
 
@@ -25,6 +21,34 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/kategori', kategoriRoutes);
+app.use('/api/bahan-baku', bahanBakuRoutes);
+app.use('/api/produk', produkRoutes);
+app.use('/api/pesanan', pesananRoutes);
+app.use('/api/pelanggan', pelangganRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Endpoint tidak ditemukan.',
+  });
+});
+
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({
+      success: false,
+      message: 'Format JSON tidak valid.',
+    });
+  }
+
+  return res.status(err.status || 500).json({
+    success: false,
+    message: 'Terjadi kesalahan pada server.',
+    error: err.message,
+  });
+});
 
 sequelize
   .sync({ alter: false })
