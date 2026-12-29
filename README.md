@@ -37,3 +37,5 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 - Mengimplementasikan controller dan routes API modul Pelanggan
 - Mengimplementasikan controller dan routes API modul Pesanan
 - Mendaftarkan rute API modul Pelanggan dan Pesanan pada
+- Menyelaraskan validasi nomor HP, spasi ganda, dan cek relasi
+- Menambahkan `.env.example` serta catatan skenario uji API
