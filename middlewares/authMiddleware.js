@@ -2,13 +2,14 @@ const jwt = require('jsonwebtoken');
 
 const verifyToken = (req, res, next) => {
   const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.startsWith('Bearer ')
-    ? authHeader.split(' ')[1]
-    : null;
+  const token =
+    authHeader && authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7).trim()
+      : null;
 
   if (!token) {
     return res.status(401).json({
-      status: false,
+      success: false,
       message: 'Akses ditolak. Token tidak ditemukan.',
     });
   }
@@ -19,7 +20,10 @@ const verifyToken = (req, res, next) => {
         err.name === 'TokenExpiredError'
           ? 'Access Token kedaluwarsa.'
           : 'Token tidak valid.';
-      return res.status(401).json({ status: false, message });
+      return res.status(401).json({
+        success: false,
+        message,
+      });
     }
     req.user = decoded;
     next();
