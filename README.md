@@ -8,8 +8,8 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 - Kategori: Selesai
 - Bahan Baku: Selesai
 - Produk: Selesai
-- Pelanggan: dalam proses penyesuaian dengan SRS
-- Pesanan: dalam proses penyesuaian dengan SRS
+- Pelanggan: Selesai
+- Pesanan: Selesai
 
 ## Progress Mingguan
 
