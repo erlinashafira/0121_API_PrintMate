@@ -13,27 +13,27 @@ Backend ini menyediakan layanan REST API berformat JSON dengan autentikasi **JWT
 
 ## Progress Mingguan
 
-**Minggu 2**
+**Minggu 2  (26 november 2026)** 
 - Inisialisasi repository backend REST API PrintMate
 - Penyusunan rancangan awal modul endpoint dan README
 
-**Minggu 3**
+**Minggu 3 (2 Desember 2026)**
 - Inisialisasi proyek Express, konfigurasi .env, dan koneksi ke database MySQL
 - Pembuatan model dan relasi antar tabel
 - Implementasi middleware beserta validasinya
 - Pengujian API di postman
 
-**Minggu 4**
+**Minggu 4 (12 Desember 2026)**
 - Mengimplementasikan controller dan endpoint CRUDS modul Kategori
 - Menambahkan validasi hapus kategori yang masih terhubung dengan produk
 
-**Minggu 5**
+**Minggu 5 (16 Desember 2026)**
 - Menyempurnakan validasi input pada modul Autentikasi dan Kategori serta relasi model
 - Mengimplementasikan controller dan endpoint CRUD modul Bahan Baku 
 - Mengimplementasikan controller dan endpoint CRUD modul Produk
 - Mendaftarkan rute API Bahan Baku dan Produk pada index.js
 
-**Minggu 6**
+**Minggu 6 (23-29 Desember 2026)**
 - Mengimplementasikan controller dan routes API modul Pelanggan
 - Mengimplementasikan controller dan routes API modul Pesanan
 - Mendaftarkan rute API modul Pelanggan dan Pesanan pada
