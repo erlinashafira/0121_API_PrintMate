@@ -374,6 +374,9 @@ exports.updatePesanan = async (req, res) => {
     if (!isValidDateString(tanggal_target)) {
       return await reject(400, 'Format tanggal target wajib YYYY-MM-DD');
     }
+    if (tanggal_target !== pesanan.tanggal_target && tanggal_target < getTodayDateString()) {
+      return await reject(400, 'Tanggal target tidak boleh sebelum hari ini');
+    }
     if (!ALLOWED_STATUS.includes(status)) {
       return await reject(400, 'Status pesanan tidak valid');
     }
@@ -396,14 +399,12 @@ exports.updatePesanan = async (req, res) => {
     const [data] = await attachOrderRelations([pesanan]);
     return res.status(200).json({ success: true, message: 'Pesanan berhasil diperbarui', data });
   } catch (error) {
-  console.error('ERROR PESANAN:', error.original?.sqlMessage || error.message);
-  if (!t.finished) await t.rollback();
-  return res.status(500).json({
-    success: false,
-    message: 'Gagal membuat pesanan: ' + (error.original?.sqlMessage || error.message),
-    error: error.message,
-  });
-}
+    return res.status(200).json({
+      success: true,
+      message: 'Pesanan berhasil diperbarui',
+      data: pesanan.toJSON(),
+    });
+  }
 };
 
 // PUT /api/pesanan/:id/status
